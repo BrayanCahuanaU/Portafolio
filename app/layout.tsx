@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "./components/footer";
 import { Navbar } from "./components/navbar";
 import { Providers } from "./components/providers";
+import { BackgroundBlobs } from "./components/background-blobs";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function RootLayout({
     <html lang="es" data-scroll-behavior="smooth">
       <body>
         <Providers>
+          <BackgroundBlobs />
           <Navbar />
           {children}
           <Footer />

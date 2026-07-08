@@ -42,6 +42,22 @@
   }
 }
 
+@media (max-width: 480px) {
+  .expandable-content {
+    max-height: 96px !important;
+  }
+
+  .metric-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .certification-group-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (max-width: 560px) {
   .nav {
     align-items: flex-start;
@@ -130,5 +146,23 @@
 
   .timeline-content {
     padding: 18px;
+  }
+
+  .certification-flex {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-card {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .cert-image-wrapper {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cert-content h4 {
+    font-size: 0.8rem;
   }
 }

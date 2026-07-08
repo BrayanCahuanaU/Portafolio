@@ -285,8 +285,7 @@
 
 .timeline-content {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 20px;
   padding: 22px;
   display: flex;
   flex-direction: column;
@@ -323,13 +322,30 @@
 .certification-groups {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 2.5rem;
 }
 
 .certification-group {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
+}
+
+.certification-group-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cert-category-icon {
+  flex-shrink: 0;
+}
+
+.cert-category-desc {
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-top: 4px;
 }
 
 .certification-group-header h3 {
@@ -338,27 +354,35 @@
 }
 
 .certification-flex {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
 }
 
 .cert-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 12px;
+  padding: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
   overflow: hidden;
-  transition: transform 0.25s ease;
 }
 
 .cert-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
+  border-color: var(--accent);
 }
 
 .cert-image-wrapper {
-  width: 100%;
-  aspect-ratio: 16 / 9;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 8px;
   overflow: hidden;
+  background: #0b0b0d;
 }
 
 .cert-image {
@@ -368,11 +392,61 @@
 }
 
 .cert-content {
-  padding: 1rem;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
 }
 
 .cert-content h4 {
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: 0.85rem;
+  line-height: 1.45;
   font-weight: 500;
 }
+
+/* Expandable */
+
+.expandable-wrap {
+  position: relative;
+}
+
+.expandable-content {
+  transition: max-height 0.35s ease;
+}
+
+.expandable-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: linear-gradient(to bottom, transparent, var(--surface));
+  pointer-events: none;
+}
+
+.expandable-fade.bg-base {
+  background: linear-gradient(to bottom, transparent, var(--background));
+}
+
+.expandable-fade.bg-muted {
+  background: linear-gradient(to bottom, transparent, var(--surface-muted));
+}
+
+.expandable-toggle {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-top: 8px;
+  padding: 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: opacity 160ms ease;
+}
+
+.expandable-toggle:hover {
+  opacity: 0.75;
+}
+
+

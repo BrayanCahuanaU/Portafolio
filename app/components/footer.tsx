@@ -30,7 +30,7 @@ export function Footer() {
       <div className="container footer-inner">
         <div className="footer-left">
           <span>2026 Brayan Cahuana</span>
-          <span>Ingenieria de Sistemas / Software / Soporte TI</span>
+          <span>¿Te interesa lo que ves? Hablemos por cualquiera de mis redes.</span>
         </div>
 
         <div className="footer-socials">

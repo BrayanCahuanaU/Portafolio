@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Expandable } from "../components/expandable";
 
 const timeline = [
   {
@@ -7,7 +8,8 @@ const timeline = [
     title: "Universidad Catolica de Santa Maria",
     subtitle: "Ingenieria de Sistemas",
     description:
-      "Inicio de Ingenieria de Sistemas en la Universidad Catolica de Santa Maria.",
+      "Inicio de la carrera universitaria con cursos fundamentales de programación, matemáticas y lógica. " +
+      "Primeros proyectos académicos en C++ y Java que despertaron mi interés por el desarrollo de software.",
     image: "/timeline/ucsm.jpg",
   },
   {
@@ -15,7 +17,9 @@ const timeline = [
     title: "Freelance TI",
     subtitle: "Soporte tecnico",
     description:
-      "Trabajo freelance en soporte tecnico, mantenimiento y configuracion de equipos.",
+      "Atención a clientes particulares y pequeños negocios: instalación de sistemas operativos, " +
+      "configuración de redes domésticas, recuperación de datos y mantenimiento preventivo de equipos. " +
+      "Esta etapa me enseñó a diagnosticar problemas bajo presión y a comunicar soluciones técnicas a usuarios no especializados.",
     image: "/timeline/freelance.png",
   },
   {
@@ -23,7 +27,9 @@ const timeline = [
     title: "Rematazo.pe",
     subtitle: "Auxiliar administrador TI",
     description:
-      "Auxiliar administrador de equipos de TI en Rematazo.pe.",
+      "Administración de infraestructura tecnológica en una empresa de subastas online. " +
+      "Responsable del inventario, configuración y soporte de equipos informáticos, así como del mantenimiento " +
+      "de la red interna. Participé en la migración de equipos y la estandarización de procesos de soporte.",
     image: "/timeline/rematazo.jpg",
   },
   {
@@ -31,7 +37,9 @@ const timeline = [
     title: "Poder Judicial",
     subtitle: "Voluntariado TI",
     description:
-      "Voluntariado de soporte TI en el Poder Judicial - CSJA Arequipa.",
+      "Voluntariado en la Corte Superior de Justicia de Arequipa (CSJA), brindando soporte técnico " +
+      "a usuarios internos. Instalación y configuración de equipos, resolución de incidencias de conectividad " +
+      "y apoyo en la gestión de inventario tecnológico. Una experiencia que reforzó mi compromiso con el servicio público.",
     image: "/timeline/poderjudicial.png",
   },
 ];
@@ -39,6 +47,8 @@ const timeline = [
 const certifications = [
   {
     category: "Desarrollo",
+    icon: "/img/cert-dev.svg",
+    description: "Cosas que he aprendido sobre programación y metodologías ágiles.",
     items: [
       {
         name: "AWS Academy Cloud Foundations",
@@ -57,6 +67,8 @@ const certifications = [
 
   {
     category: "Redes",
+    icon: "/img/cert-net.svg",
+    description: "Infraestructura, conmutación, enrutamiento y seguridad de redes.",
     items: [
       {
         name: "Cisco CCNA: Introduction to Networks",
@@ -75,6 +87,8 @@ const certifications = [
 
   {
     category: "Procesos y Gestion",
+    icon: "/img/cert-process.svg",
+    description: "Optimización de procesos con herramientas modernas.",
     items: [
       {
         name: "Celonis Process Management Foundations",
@@ -100,13 +114,6 @@ const skills = [
   { name: "Oracle SQL", icon: "/tech/oracle.svg", percent: 1 },
   { name: "Windows", icon: "/tech/windows.svg", percent: 1 },
   { name: "Linux", icon: "/tech/linux.svg", percent: 1 },
-];
-
-const experience = [
-  "Instalacion y configuracion de sistemas operativos y aplicaciones.",
-  "Mantenimiento preventivo y correctivo de equipos de computo.",
-  "Registro, clasificacion e inventario de laptops, PCs, switches y routers.",
-  "Soporte presencial y remoto para incidencias de hardware, software y conectividad.",
 ];
 
 export default function AboutPage() {
@@ -157,12 +164,13 @@ export default function AboutPage() {
 
           <div className="about-content">
             <section className="about-section hero-copy">
-              <p className="eyebrow">Perfil</p>
+              <p className="eyebrow">Un poco sobre mí</p>
               <h2>Ingenieria de sistemas</h2>
               <p className="lead">
-                Estudiante de noveno ciclo en la Universidad Catolica de Santa Maria.
-                Me apasiona la tecnologia, en especial el desarrollo de software.
-                Tengo amplia experiencia en soporte de TI.
+                Si tuviera que resumirme en una frase: me encanta la tecnología y no me gusta dejar
+                problemas sin resolver. Estoy en noveno ciclo de Ingeniería de Sistemas en la UCSM
+                y he tenido la suerte de probar de todo un poco — desde escribir código hasta poner
+                en marcha equipos que nadie más quería tocar.
               </p>
             </section>
 
@@ -172,17 +180,19 @@ export default function AboutPage() {
                 <article>
                   <h3>Quien soy</h3>
                   <p>
-                    Profesional en formacion, versatil, proactivo y orientado a
-                    resolver problemas con pensamiento critico, aprendizaje continuo
-                    y atencion al detalle.
+                    Soy de los que prefiere entender cómo funciona algo antes de usarlo.
+                    Me gusta trabajar en equipo, pero también perderme resolviendo un problema
+                    por mi cuenta. Cada proyecto, por pequeño que sea, lo trato como una
+                    oportunidad para aprender.
                   </p>
                 </article>
                 <article>
                   <h3>Que hago</h3>
                   <p>
-                    Desarrollo soluciones web, programo en distintos lenguajes y
-                    brindo soporte tecnico en instalacion, mantenimiento, inventario
-                    y configuracion de equipos.
+                    Hago de todo un poco, siempre dentro del mundo TI: desarrollo web con PHP,
+                    JavaScript y React; programas en Java y Python; soporte técnico integral
+                    (instalación, mantenimiento, redes); y si necesitas documentación técnica
+                    bien hecha, también puedo con eso.
                   </p>
                 </article>
               </div>
@@ -193,7 +203,8 @@ export default function AboutPage() {
                 <p className="eyebrow">Stack</p>
                 <h2>Competencias tecnicas</h2>
                 <p className="stack-note">
-                  Segun mi codigo real en github
+                  Esto es más o menos lo que uso, medido por mi actividad en GitHub y lo que
+                  hago en el día a día.
                 </p>
                 <div className="skill-list">
                   {skills.map((item) => (
@@ -226,7 +237,18 @@ export default function AboutPage() {
                   <div className="certification-group" key={group.category}>
 
                     <div className="certification-group-header">
-                      <h3>{group.category}</h3>
+                      <Image
+                        src={group.icon}
+                        alt=""
+                        width={32}
+                        height={32}
+                        aria-hidden="true"
+                        className="cert-category-icon"
+                      />
+                      <div>
+                        <h3>{group.category}</h3>
+                        <p className="cert-category-desc">{group.description}</p>
+                      </div>
                     </div>
 
                     <div className="certification-flex">
@@ -236,8 +258,8 @@ export default function AboutPage() {
                             <Image
                               src={item.image}
                               alt={item.name}
-                              width={320}
-                              height={180}
+                              width={56}
+                              height={56}
                               className="cert-image"
                             />
                           </div>
@@ -279,7 +301,9 @@ export default function AboutPage() {
                         {item.subtitle}
                       </span>
 
-                      <p>{item.description}</p>
+                      <Expandable maxHeight={72}>
+                        <p>{item.description}</p>
+                      </Expandable>
                     </div>
                   </article>
                 ))}

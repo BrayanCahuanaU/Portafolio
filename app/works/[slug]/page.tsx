@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getProjects, getProject } from "../../data/projects";
 import { getTechIcon } from "../../lib/tech-icons";
 import { CommitTimeline } from "../../components/commit-timeline";
+import { Expandable } from "../../components/expandable";
 
 export async function generateStaticParams() {
   const projects = await getProjects();
@@ -27,7 +28,9 @@ export default async function WorkDetailPage({
         <div className="container stack">
           <p className="eyebrow">{project.category}</p>
           <h1>{project.title}</h1>
-          <p className="lead">{project.description}</p>
+          <Expandable maxHeight={96}>
+            <p className="lead">{project.description}</p>
+          </Expandable>
           <div className="actions">
             {project.repository ? (
               <a
@@ -96,11 +99,13 @@ export default async function WorkDetailPage({
           <div className="container stack">
             <p className="eyebrow">Puntos interesantes</p>
             <h2>¿Que hace especial a este proyecto?</h2>
-            <ul className="clean-list">
-              {project.highlights.map((item, i) => (
-                <li key={i}>{item}</li>
-              ))}
-            </ul>
+            <Expandable maxHeight={120}>
+              <ul className="clean-list">
+                {project.highlights.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+            </Expandable>
           </div>
         </section>
       ) : null}
@@ -110,11 +115,13 @@ export default async function WorkDetailPage({
           <div className="container stack">
             <p className="eyebrow">Resultados</p>
             <h2>Impacto visible</h2>
-            <ul className="clean-list">
-              {project.outcomes.map((outcome) => (
-                <li key={outcome}>{outcome}</li>
-              ))}
-            </ul>
+            <Expandable maxHeight={120}>
+              <ul className="clean-list">
+                {project.outcomes.map((outcome) => (
+                  <li key={outcome}>{outcome}</li>
+                ))}
+              </ul>
+            </Expandable>
           </div>
         </section>
       ) : null}

@@ -31,12 +31,55 @@ html {
 }
 
 body {
-  background: var(--background);
+  background: radial-gradient(ellipse at 40% 30%, #14141a, #0d0d0f 65%);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
   margin: 0;
   overflow-y: auto;
   overflow-x: hidden;
+  position: relative;
+  animation: bgBreathe 40s ease-in-out infinite alternate;
+}
+
+@keyframes bgBreathe {
+  0%   { background: radial-gradient(ellipse at 30% 20%, #14141a, #0d0d0f 65%); }
+  50%  { background: radial-gradient(ellipse at 70% 80%, #14141a, #0d0d0f 65%); }
+  100% { background: radial-gradient(ellipse at 45% 55%, #14141a, #0d0d0f 65%); }
+}
+
+.blobs-container {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  will-change: transform;
+  animation: blobFloat var(--duration, 30s) ease-in-out infinite alternate;
+  transform: translate(0, 0);
+}
+
+@keyframes blobFloat {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(calc(var(--dx, 8) * 1%), calc(var(--dy, -6) * 1%));
+  }
+  50% {
+    transform: translate(calc(var(--dx, -6) * 1%), calc(var(--dy, 8) * 1%));
+  }
+  75% {
+    transform: translate(calc(var(--dx, 10) * 1%), calc(var(--dy, -4) * 1%));
+  }
+  100% {
+    transform: translate(calc(var(--dx, -8) * 1%), calc(var(--dy, 10) * 1%));
+  }
 }
 
 a {
