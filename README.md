@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio de Brayan Cahuana
 
-## Getting Started
+Sitio personal de **Brayan Cahuana (cawibycat)**: proyectos reales traídos desde GitHub,
+perfil, certificaciones y línea de tiempo de desarrollo. Interfaz oscura, cinematográfica
+y con movimiento en toda la experiencia.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, React Server Components) y **React 19**
+- **TypeScript** estricto
+- **Motion** para animaciones y transiciones
+- CSS propio con tokens (sin framework de componentes)
+- Fuentes: Space Grotesk, JetBrains Mono e Instrument Serif (next/font)
+
+## Cómo correrlo
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # build de producción
+npm run start   # servir el build
+npm run lint    # eslint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Datos de proyectos
 
-## Learn More
+Los proyectos se leen de la API pública de GitHub (`BrayanCahuanaU`) y se complementan con
+`app/data/projects-enrichment.ts` para los casos con contenido propio (descripción, highlights,
+galería y resultados).
 
-To learn more about Next.js, take a look at the following resources:
+- `app/lib/github.ts` consulta repositorios, READMEs y commits.
+- `app/data/repos-fallback.json` es una instantánea local que se usa si la API responde con
+  error o límite de peticiones, para que el sitio nunca se quede sin proyectos.
+- Los READMEs se piden primero desde `raw.githubusercontent.com`, que no consume la cuota de
+  la API.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Token de GitHub (opcional)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Sin token, GitHub limita a 60 peticiones por hora y por IP, lo que puede vaciar la línea de
+tiempo de commits durante un build. Para evitarlo, define un token:
 
-## Deploy on Vercel
+```bash
+GITHUB_TOKEN=ghp_...
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+En Vercel basta con agregarlo como variable de entorno del proyecto. El token solo necesita
+permiso de lectura sobre repositorios públicos.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Estructura
+
+```
+app/
+  page.tsx              Home
+  works/                Listado y detalle de proyectos
+  about/                Perfil, skills, certificaciones y timeline
+  components/           UI y piezas de animación
+  data/                 Proyectos, enriquecimiento y snapshot de GitHub
+  lib/                  Cliente de GitHub
+  styles/               Tokens, layout, componentes, páginas y responsive
+public/img/             Retrato del gato y assets
+```
+
+## Accesibilidad
+
+- Navegación por teclado con skip link y foco visible.
+- `prefers-reduced-motion` desactiva parallax, marquesinas y reveals.
+- Contraste y tamaños de texto revisados en móvil y escritorio.

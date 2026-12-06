@@ -1,0 +1,374 @@
+[
+    {
+        "name":  "TrueGem",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/TrueGem",
+        "topics":  [
+
+                   ],
+        "language":  "Kotlin",
+        "homepage":  null,
+        "created_at":  "2026-10-12T20:55:39Z",
+        "pushed_at":  "2026-11-12T08:38:53Z"
+    },
+    {
+        "name":  "Invitaciones",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/Invitaciones",
+        "topics":  [
+
+                   ],
+        "language":  "TypeScript",
+        "homepage":  "https://invitaciones-red-eta.vercel.app",
+        "created_at":  "2026-07-05T21:22:36Z",
+        "pushed_at":  "2026-11-10T17:29:04Z"
+    },
+    {
+        "name":  "Financiero",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/Financiero",
+        "topics":  [
+
+                   ],
+        "language":  "TypeScript",
+        "homepage":  null,
+        "created_at":  "2026-10-24T22:50:31Z",
+        "pushed_at":  "2026-10-25T00:38:22Z"
+    },
+    {
+        "name":  "Dataset-Monedas-Peruanas",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/Dataset-Monedas-Peruanas",
+        "topics":  [
+
+                   ],
+        "language":  "Python",
+        "homepage":  null,
+        "created_at":  "2026-08-25T01:54:48Z",
+        "pushed_at":  "2026-10-08T20:41:59Z"
+    },
+    {
+        "name":  "botqtc",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/botqtc",
+        "topics":  [
+
+                   ],
+        "language":  "Python",
+        "homepage":  null,
+        "created_at":  "2026-08-29T00:49:32Z",
+        "pushed_at":  "2026-08-29T00:50:33Z"
+    },
+    {
+        "name":  "WebScrapingJobs",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/WebScrapingJobs",
+        "topics":  [
+
+                   ],
+        "language":  "TypeScript",
+        "homepage":  null,
+        "created_at":  "2026-07-17T02:29:08Z",
+        "pushed_at":  "2026-07-17T07:44:34Z"
+    },
+    {
+        "name":  "Portafolio",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/Portafolio",
+        "topics":  [
+
+                   ],
+        "language":  "TypeScript",
+        "homepage":  "https://brayancahuana.vercel.app/",
+        "created_at":  "2026-06-12T21:48:38Z",
+        "pushed_at":  "2026-07-08T08:29:31Z"
+    },
+    {
+        "name":  "DarkMusic",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/DarkMusic",
+        "topics":  [
+
+                   ],
+        "language":  "Kotlin",
+        "homepage":  null,
+        "created_at":  "2026-05-16T07:42:42Z",
+        "pushed_at":  "2026-06-24T07:59:24Z"
+    },
+    {
+        "name":  "Nexbuild",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/Nexbuild",
+        "topics":  [
+
+                   ],
+        "language":  "JavaScript",
+        "homepage":  "https://nexbuild-sigma.vercel.app",
+        "created_at":  "2026-05-13T00:29:59Z",
+        "pushed_at":  "2026-05-13T23:18:00Z"
+    },
+    {
+        "name":  "MusicDownloader",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/MusicDownloader",
+        "topics":  [
+
+                   ],
+        "language":  "Python",
+        "homepage":  null,
+        "created_at":  "2026-05-08T06:48:11Z",
+        "pushed_at":  "2026-05-09T17:35:19Z"
+    },
+    {
+        "name":  "ERP-SOFTIA",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/ERP-SOFTIA",
+        "topics":  [
+
+                   ],
+        "language":  "Vue",
+        "homepage":  null,
+        "created_at":  "2026-03-28T14:28:18Z",
+        "pushed_at":  "2026-04-24T03:52:50Z"
+    },
+    {
+        "name":  "SnowPeak-TE",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/SnowPeak-TE",
+        "topics":  [
+
+                   ],
+        "language":  "JavaScript",
+        "homepage":  "https://snow-peak-te.vercel.app",
+        "created_at":  "2026-04-18T01:54:52Z",
+        "pushed_at":  "2026-04-18T04:57:02Z"
+    },
+    {
+        "name":  "TE-F1",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/TE-F1",
+        "topics":  [
+
+                   ],
+        "language":  null,
+        "homepage":  "https://te-f1.vercel.app",
+        "created_at":  "2026-04-06T21:24:19Z",
+        "pushed_at":  "2026-04-18T00:57:20Z"
+    },
+    {
+        "name":  "UCSM-ERP",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/UCSM-ERP",
+        "topics":  [
+
+                   ],
+        "language":  "Python",
+        "homepage":  null,
+        "created_at":  "2026-03-19T03:55:14Z",
+        "pushed_at":  "2026-03-26T19:15:14Z"
+    },
+    {
+        "name":  "TE-Lab02",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/TE-Lab02",
+        "topics":  [
+
+                   ],
+        "language":  "HTML",
+        "homepage":  null,
+        "created_at":  "2026-03-23T03:45:58Z",
+        "pushed_at":  "2026-03-23T03:53:43Z"
+    },
+    {
+        "name":  "TE-Lab01",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/TE-Lab01",
+        "topics":  [
+
+                   ],
+        "language":  "Python",
+        "homepage":  null,
+        "created_at":  "2026-03-16T22:49:20Z",
+        "pushed_at":  "2026-03-16T22:52:41Z"
+    },
+    {
+        "name":  "TecnologiasEmergentes",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/TecnologiasEmergentes",
+        "topics":  [
+
+                   ],
+        "language":  null,
+        "homepage":  null,
+        "created_at":  "2026-03-16T22:18:13Z",
+        "pushed_at":  "2026-03-16T22:18:13Z"
+    },
+    {
+        "name":  "Certificates",
+        "description":  "This folder is for all my courses certificates",
+        "html_url":  "https://github.com/BrayanCahuanaU/Certificates",
+        "topics":  [
+
+                   ],
+        "language":  null,
+        "homepage":  null,
+        "created_at":  "2025-11-26T04:22:11Z",
+        "pushed_at":  "2026-01-20T01:15:42Z"
+    },
+    {
+        "name":  "ProyectoFinal",
+        "description":  "App de mercado de servicios",
+        "html_url":  "https://github.com/BrayanCahuanaU/ProyectoFinal",
+        "topics":  [
+
+                   ],
+        "language":  "Java",
+        "homepage":  "",
+        "created_at":  "2025-06-15T23:40:28Z",
+        "pushed_at":  "2025-07-07T18:02:53Z"
+    },
+    {
+        "name":  "snake-python",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/snake-python",
+        "topics":  [
+
+                   ],
+        "language":  "Python",
+        "homepage":  null,
+        "created_at":  "2025-06-12T18:51:00Z",
+        "pushed_at":  "2025-06-19T18:43:37Z"
+    },
+    {
+        "name":  "mooc-software-testing",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/mooc-software-testing",
+        "topics":  [
+
+                   ],
+        "language":  null,
+        "homepage":  null,
+        "created_at":  "2025-03-13T18:35:40Z",
+        "pushed_at":  "2024-02-13T12:04:11Z"
+    },
+    {
+        "name":  "LibroHubReact",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/LibroHubReact",
+        "topics":  [
+
+                   ],
+        "language":  "JavaScript",
+        "homepage":  null,
+        "created_at":  "2024-10-24T14:58:31Z",
+        "pushed_at":  "2024-10-26T17:17:31Z"
+    },
+    {
+        "name":  "experiencias",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/experiencias",
+        "topics":  [
+
+                   ],
+        "language":  "JavaScript",
+        "homepage":  null,
+        "created_at":  "2024-10-04T22:18:54Z",
+        "pushed_at":  "2024-10-04T22:31:59Z"
+    },
+    {
+        "name":  "DA",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/DA",
+        "topics":  [
+
+                   ],
+        "language":  "HTML",
+        "homepage":  null,
+        "created_at":  "2024-09-04T22:22:13Z",
+        "pushed_at":  "2024-10-04T20:04:15Z"
+    },
+    {
+        "name":  "CalculadorBDHO",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/CalculadorBDHO",
+        "topics":  [
+
+                   ],
+        "language":  "CSS",
+        "homepage":  null,
+        "created_at":  "2023-10-25T13:02:19Z",
+        "pushed_at":  "2023-10-25T14:40:17Z"
+    },
+    {
+        "name":  "DirincriRegistros",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/DirincriRegistros",
+        "topics":  [
+
+                   ],
+        "language":  "PHP",
+        "homepage":  null,
+        "created_at":  "2023-10-24T02:13:08Z",
+        "pushed_at":  "2023-10-24T02:15:14Z"
+    },
+    {
+        "name":  "VINT",
+        "description":  "Este repositorio contiene el código de un proyecto startup con el nombre de \"VINT\". Se utiliza herramientas elementales de desarrollo web como html, css, php, otros...",
+        "html_url":  "https://github.com/BrayanCahuanaU/VINT",
+        "topics":  [
+
+                   ],
+        "language":  "PHP",
+        "homepage":  null,
+        "created_at":  "2023-09-26T06:18:56Z",
+        "pushed_at":  "2023-09-28T02:22:32Z"
+    },
+    {
+        "name":  "lab04",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/lab04",
+        "topics":  [
+
+                   ],
+        "language":  "PHP",
+        "homepage":  null,
+        "created_at":  "2023-09-17T21:52:23Z",
+        "pushed_at":  "2023-09-17T21:52:25Z"
+    },
+    {
+        "name":  "FSI",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/FSI",
+        "topics":  [
+
+                   ],
+        "language":  "PHP",
+        "homepage":  null,
+        "created_at":  "2023-08-29T20:13:17Z",
+        "pushed_at":  "2023-09-28T17:05:25Z"
+    },
+    {
+        "name":  "LP3_lab01",
+        "description":  null,
+        "html_url":  "https://github.com/BrayanCahuanaU/LP3_lab01",
+        "topics":  [
+
+                   ],
+        "language":  "Java",
+        "homepage":  null,
+        "created_at":  "2023-08-19T08:24:13Z",
+        "pushed_at":  "2023-08-21T15:55:11Z"
+    },
+    {
+        "name":  "LP-II",
+        "description":  "Lenguaje de Programación II",
+        "html_url":  "https://github.com/BrayanCahuanaU/LP-II",
+        "topics":  [
+
+                   ],
+        "language":  "Java",
+        "homepage":  null,
+        "created_at":  "2023-03-22T04:58:15Z",
+        "pushed_at":  "2023-08-16T14:50:13Z"
+    }
+]

@@ -1,3 +1,5 @@
+import reposFallback from "../data/repos-fallback.json";
+
 export type GitHubRepo = {
   name: string;
   description: string | null;
@@ -9,20 +11,32 @@ export type GitHubRepo = {
   pushed_at: string;
 };
 
+function authHeaders(): Record<string, string> {
+  const token = process.env.GITHUB_TOKEN;
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 export async function fetchGitHubRepos(username: string): Promise<GitHubRepo[]> {
   const url = `https://api.github.com/users/${username}/repos?per_page=100&sort=updated&direction=desc&type=public`;
 
   const res = await fetch(url, {
-    headers: { Accept: "application/vnd.github.mercy-preview+json" },
+    headers: {
+      Accept: "application/vnd.github.mercy-preview+json",
+      ...authHeaders(),
+    },
     next: { revalidate: 3600 },
   });
 
   if (!res.ok) {
-    console.warn(`GitHub API responded with ${res.status}. Using fallback data.`);
-    return [];
+    console.warn(`GitHub API responded with ${res.status}. Using the local snapshot.`);
+    return reposFallback;
   }
 
   const repos: GitHubRepo[] = await res.json();
+
+  if (!Array.isArray(repos) || repos.length === 0) {
+    return reposFallback;
+  }
 
   return repos
     .filter((repo) => !repo.name.startsWith("."))
@@ -39,11 +53,20 @@ export async function fetchGitHubRepos(username: string): Promise<GitHubRepo[]> 
 }
 
 export async function fetchReadme(owner: string, repo: string): Promise<string | null> {
-  const url = `https://api.github.com/repos/${owner}/${repo}/readme`;
+  const candidates = ["README.md", "readme.md", "Readme.md", "README.MD"];
 
-  const res = await fetch(url, {
+  for (const file of candidates) {
+    const res = await fetch(
+      `https://raw.githubusercontent.com/${owner}/${repo}/HEAD/${file}`,
+      { next: { revalidate: 3600 } },
+    );
+    if (res.ok) return res.text();
+  }
+
+  const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/readme`, {
     headers: {
       Accept: "application/vnd.github.raw+json",
+      ...authHeaders(),
     },
     next: { revalidate: 3600 },
   });
@@ -64,6 +87,7 @@ export async function fetchCommits(owner: string, repo: string): Promise<Commit[
   const url = `https://api.github.com/repos/${owner}/${repo}/commits?per_page=50`;
 
   const res = await fetch(url, {
+    headers: authHeaders(),
     next: { revalidate: 3600 },
   });
 

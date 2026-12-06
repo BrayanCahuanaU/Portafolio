@@ -1,24 +1,44 @@
-@import "@once-ui-system/core/css/tokens.css";
-@import "@once-ui-system/core/css/styles.css";
 @import "tailwindcss";
 
 :root {
-  --background: #0d0d0f;
-  --foreground: #f4f0e8;
-  --surface: #171719;
-  --surface-muted: #111113;
-  --border: #2a2a2d;
+  --bg: #060607;
+  --bg-2: #09090c;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.065);
+  --surface-solid: #0e0e12;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --fg: #f4f1ea;
+  --muted: #a6a29a;
+  --muted-2: #7c7870;
   --accent: #d8ff67;
-  --accent-strong: #f4f0e8;
-  --ink-muted: #a5a19a;
-  --panel: #202024;
+  --accent-ink: #0a0b06;
+  --violet: #a78bfa;
+  --cyan: #67e8f9;
+
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --ink-muted: var(--muted);
+
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-body: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --radius-s: 12px;
+  --radius-m: 20px;
+  --radius-l: 28px;
+  --shadow-soft: 0 30px 80px rgba(0, 0, 0, 0.45);
+  --nav-h: 88px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
 * {
@@ -27,59 +47,30 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
+  background: var(--bg);
 }
 
 body {
-  background: radial-gradient(ellipse at 40% 30%, #14141a, #0d0d0f 65%);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
   margin: 0;
-  overflow-y: auto;
   overflow-x: hidden;
   position: relative;
-  animation: bgBreathe 40s ease-in-out infinite alternate;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-@keyframes bgBreathe {
-  0%   { background: radial-gradient(ellipse at 30% 20%, #14141a, #0d0d0f 65%); }
-  50%  { background: radial-gradient(ellipse at 70% 80%, #14141a, #0d0d0f 65%); }
-  100% { background: radial-gradient(ellipse at 45% 55%, #14141a, #0d0d0f 65%); }
-}
-
-.blobs-container {
+body::before {
+  content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  overflow: hidden;
-}
-
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  will-change: transform;
-  animation: blobFloat var(--duration, 30s) ease-in-out infinite alternate;
-  transform: translate(0, 0);
-}
-
-@keyframes blobFloat {
-  0% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(calc(var(--dx, 8) * 1%), calc(var(--dy, -6) * 1%));
-  }
-  50% {
-    transform: translate(calc(var(--dx, -6) * 1%), calc(var(--dy, 8) * 1%));
-  }
-  75% {
-    transform: translate(calc(var(--dx, 10) * 1%), calc(var(--dy, -4) * 1%));
-  }
-  100% {
-    transform: translate(calc(var(--dx, -8) * 1%), calc(var(--dy, 10) * 1%));
-  }
+  background: radial-gradient(ellipse at 50% 0%, rgba(216, 255, 103, 0.035), transparent 55%);
 }
 
 a {
@@ -87,49 +78,143 @@ a {
   text-decoration: none;
 }
 
-h1, h2, h3, p {
+/* The Once UI stylesheet gives every plain link a brand colour with higher
+   specificity than a single class. Reset it here so each component owns its
+   own link colour. */
+/* Once UI sets `a:not(.button)` to its brand colour with higher specificity
+   than a single class. Neutralise it once, then let each component set its
+   own colour with an `a.` selector below. */
+a:not(.button) {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
   margin: 0;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.0rem, 5vw, 8.0rem);
-  font-weight: 800;
-  line-height: 0.88;
-  max-width: 1040px;
+  font-size: clamp(3.2rem, 8.6vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
 }
 
 h2 {
-  font-size: clamp(2rem, 5vw, 4.8rem);
-  line-height: 0.95;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 0.98;
 }
 
 h3 {
-  font-size: 1.2rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  line-height: 1.12;
 }
 
-.eyebrow {
-  color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0;
+p {
   margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--muted-2);
 }
 
 .lead {
-  color: var(--ink-muted);
-  font-size: clamp(1.05rem, 2vw, 1.28rem);
-  line-height: 1.65;
-  max-width: 740px;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+  line-height: 1.75;
+  max-width: 64ch;
 }
 
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.empty-note {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 60ch;
 }
 
-.stack-note {
-  color: var(--ink-muted);
-  line-height: 1.6;
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08080a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #26262c;
+  border: 2px solid #08080a;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a42;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #26262c #08080a;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 9999;
+  transform: translateY(-160%);
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }

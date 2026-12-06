@@ -1,35 +1,71 @@
-import Link from "next/link";
 import { getProjects } from "../data/projects";
-import { Expandable } from "../components/expandable";
+import { Reveal } from "../components/reveal";
+import { ArrowUpRight } from "../components/icons";
+import { WorksExplorer, type WorksCard } from "./works-explorer";
 
 export default async function WorksPage() {
   const projects = await getProjects();
+  const cards: WorksCard[] = projects.map((project) => ({
+    slug: project.slug,
+    title: project.title,
+    track: project.track,
+    category: project.category,
+    summary: project.summary,
+    period: project.period,
+    technologies: project.technologies,
+    artwork: project.artwork,
+  }));
+
   return (
     <main>
-      <section className="section hero compact">
-        <div className="container stack">
-          <p className="eyebrow">Proyectos</p>
-          <h1>Repositorios y practicas que puedes visualizar.</h1>
-          <p className="lead">
-            Cada proyecto aquí representa algo que aprendí, probé o construí.
-            Dale un vistazo y ve lo que encontré por el camino.
-          </p>
+      <section className="page-hero">
+        <div className="container">
+          <Reveal>
+            <h1>
+              Repos, prácticas <span className="serif">y proyectos sueltos.</span>
+            </h1>
+          </Reveal>
+          <div className="page-hero__row">
+            <Reveal delay={0.1}>
+              <p className="lead">
+                Aquí están los proyectos que terminé y las prácticas de la universidad. Cada uno
+                tiene su README y sus commits, con lo que hice y lo que quedó a medias.
+              </p>
+            </Reveal>
+            <Reveal delay={0.16} className="page-hero__meta">
+              <span className="mono">{projects.length} proyectos</span>
+              <a
+                href="https://github.com/BrayanCahuanaU"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                GitHub
+                <ArrowUpRight width={15} height={15} />
+              </a>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container work-grid">
-          {projects.map((project, i) => (
-            <Link className="work-card large" href={`/works/${project.slug}`} key={project.slug}>
-              <div className={`work-preview variant-${i % 5}`} />
-              <span>{project.category}</span>
-              <h2>{project.title}</h2>
-              <Expandable maxHeight={72}>
-                <p>{project.summary}</p>
-              </Expandable>
-              <small>{project.period}</small>
-            </Link>
-          ))}
+      <section className="section works-section">
+        <div className="container">
+          <WorksExplorer projects={cards} />
+
+          {projects.length === 0 ? (
+            <p className="empty-note">
+              No hay proyectos disponibles en este momento. Puedes revisar el{" "}
+              <a
+                className="text-link"
+                href="https://github.com/BrayanCahuanaU"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                perfil de GitHub
+              </a>
+              .
+            </p>
+          ) : null}
         </div>
       </section>
     </main>
