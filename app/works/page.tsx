@@ -28,8 +28,8 @@ export default async function WorksPage() {
           <div className="page-hero__row">
             <Reveal delay={0.1}>
               <p className="lead">
-                Aquí están los proyectos que terminé y las prácticas de la universidad. Cada uno
-                tiene su README y sus commits, con lo que hice y lo que quedó a medias.
+                Proyectos terminados, prácticas de la universidad y algún experimento a medias.
+                Cada uno tiene sus commits a la vista, y su README cuando lo hay.
               </p>
             </Reveal>
             <Reveal delay={0.16} className="page-hero__meta">
@@ -54,14 +54,14 @@ export default async function WorksPage() {
 
           {projects.length === 0 ? (
             <p className="empty-note">
-              No hay proyectos disponibles en este momento. Puedes revisar el{" "}
+              GitHub no devolvió nada. Mientras tanto, puedes ver los repos en el{" "}
               <a
                 className="text-link"
                 href="https://github.com/BrayanCahuanaU"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                perfil de GitHub
+                perfil
               </a>
               .
             </p>

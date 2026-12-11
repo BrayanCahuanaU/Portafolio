@@ -30,7 +30,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Brayan Cahuana | Ingeniería de Sistemas",
   description:
-    "Portafolio de Brayan Cahuana (cawibycat). Estudiante de Ingeniería de Sistemas en la UCSM: desarrollo web, soporte TI y redes en Arequipa.",
+    "Brayan Cahuana (cawibycat). Estudio Ingeniería de Sistemas en la UCSM y trabajo en desarrollo web, soporte TI y redes desde Arequipa.",
   metadataBase: new URL("https://cawibycat.dev"),
   openGraph: {
     title: "Brayan Cahuana | Ingeniería de Sistemas",

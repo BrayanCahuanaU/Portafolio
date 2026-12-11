@@ -330,10 +330,6 @@
     grid-template-columns: 1fr;
   }
 
-  .cert-gallery {
-    grid-template-columns: 1fr;
-  }
-
   .works-filter {
     gap: 7px;
   }
@@ -425,7 +421,7 @@
   .project-card,
   .project-card:hover,
   .service-row,
-  .cert-shot:hover .cert-shot__frame,
+  .cert-card:hover .cert-card__frame,
   .tech-chip,
   .profile-card__social,
   .footer__social-link {
@@ -434,7 +430,7 @@
 
   .project-card:hover .artwork__image,
   .gallery-card:hover .gallery-image,
-  .cert-shot:hover .cert-shot__image {
+  .cert-card:hover .cert-card__media {
     transform: none !important;
   }
 

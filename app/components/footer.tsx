@@ -37,12 +37,12 @@ export function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__intro">
-            <p className="footer__kicker">Disponible para proyectos</p>
+            <p className="footer__kicker">Contacto</p>
             <a className="footer__mail" href="mailto:cahuanabrayan123@gmail.com">
               cahuanabrayan123@gmail.com
               <ArrowUpRight width={20} height={20} />
             </a>
-            <p className="footer__note">Arequipa, Perú · Hora de Perú (GMT-5)</p>
+            <p className="footer__note">Arequipa, Perú · GMT-5</p>
           </div>
 
           <div className="footer__columns">
@@ -78,10 +78,7 @@ export function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <span>
-            © {new Date().getFullYear()} Brayan Alexandro Cahuana Utani. Todos los derechos
-            reservados.
-          </span>
+          <span>© {new Date().getFullYear()} Brayan Cahuana</span>
           <a href="#contenido" className="footer__top-link">
             Volver arriba
             <ArrowUp width={15} height={15} />

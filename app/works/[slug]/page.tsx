@@ -178,7 +178,7 @@ export default async function WorkDetailPage({
 
             {project.outcomes.length > 0 ? (
               <Reveal delay={0.08}>
-                <h2>Qué resuelve</h2>
+                <h2>Para qué sirve</h2>
                 <ul className="detail-list">
                   {project.outcomes.map((outcome, outcomeIndex) => (
                     <li key={outcome}>

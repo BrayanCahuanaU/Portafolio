@@ -33,7 +33,7 @@ Perfil poco comun que combina desarrollo de software con soporte TI e infraestru
 - Los datos de proyectos, commits, certificaciones y timeline son reales y viven en `app/data` y `app/lib`.
 - No hay formulario de contacto ni backend propio: el contacto es por mailto y redes.
 - No hay screenshots reales de todos los proyectos; las tarjetas usan imagenes cinematograficas generadas en `public/generated`.
-- Los certificados se leen del repositorio `BrayanCahuanaU/Certificates` (solo imagenes) y se muestran como galeria.
+- Los certificados se leen del repositorio `BrayanCahuanaU/Certificates` (imagenes y PDF), se agrupan por tema y la primera pagina de cada PDF se dibuja en el cliente con `pdfjs-dist` y un worker en `public/`.
 - El listado de proyectos se agrupa por tipo: Web, Movil, Datos y automatizacion, Practicas de curso.
 - El sitio debe funcionar sin conexion a la API de GitHub, usando el fallback local.
 

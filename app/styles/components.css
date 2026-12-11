@@ -335,8 +335,8 @@
 .marquee__item {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 0 28px;
+  gap: 10px;
+  padding: 0 26px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
@@ -345,12 +345,19 @@
   white-space: nowrap;
 }
 
-.marquee__dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
+.marquee__logo {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
   opacity: 0.8;
+}
+
+.marquee__item svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--accent);
+  opacity: 0.85;
 }
 
 @keyframes marquee {
@@ -433,9 +440,25 @@
   padding-left: 16px;
 }
 
-.service-row__index {
-  padding-top: 8px;
+.service-row__icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 56px;
+  aspect-ratio: 1;
+  margin-top: 2px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
   color: var(--accent);
+  transition:
+    background 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out);
+}
+
+.service-row:hover .service-row__icon {
+  border-color: rgba(216, 255, 103, 0.4);
+  background: rgba(216, 255, 103, 0.08);
 }
 
 .service-row__body h3 {

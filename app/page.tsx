@@ -7,23 +7,26 @@ import { Magnetic } from "./components/magnetic";
 import { Marquee } from "./components/marquee";
 import { HeroVisual } from "./components/hero-visual";
 import { ProjectArtwork } from "./components/project-artwork";
-import { ArrowRight, ArrowUpRight } from "./components/icons";
+import { ArrowRight, ArrowUpRight, CodeIcon, NetworkIcon, WrenchIcon } from "./components/icons";
 
 const services = [
   {
     title: "Desarrollo web",
-    text: "Armo la interfaz, la conecto a la base de datos y la subo. HTML, CSS, JavaScript, React, Next.js, PHP y MySQL.",
+    text: "Armo la interfaz, la conecto a la base de datos y la subo.",
     tags: ["React", "Next.js", "PHP", "MySQL"],
+    Icon: CodeIcon,
   },
   {
     title: "Soporte TI",
-    text: "Instalo, configuro y revivo equipos. También recupero datos cuando alguien borró lo que no debía. Explico qué pasó en lenguaje normal, no en siglas.",
+    text: "Instalo, configuro y revivo equipos. También recupero datos cuando alguien borró lo que no debía. Explico qué pasó en palabras que se entiendan.",
     tags: ["Windows", "Linux", "Hardware", "Usuarios"],
+    Icon: WrenchIcon,
   },
   {
     title: "Redes e infraestructura",
     text: "Redes de casa y de oficina: cableado, routers y configuración de equipos. Dejo un documento con lo que hice para que el siguiente no empiece de cero.",
     tags: ["Cisco", "Redes", "Infraestructura", "Documentación"],
+    Icon: NetworkIcon,
   },
 ];
 
@@ -50,9 +53,8 @@ export default async function Home() {
             </h1>
 
             <p className="hero__lead">
-              Estudio Ingeniería de Sistemas en la UCSM. Voy por el noveno ciclo. Trabajo en
-              soporte TI (equipos, redes, lo que haga falta) y programo en Java, Kotlin, Python,
-              PHP, JavaScript y React.
+              Estudio Ingeniería de Sistemas en la UCSM, noveno ciclo. Trabajo en soporte TI y
+              programo desde 2022.
             </p>
 
             <div className="hero__actions">
@@ -111,9 +113,8 @@ export default async function Home() {
           <div className="statement__body">
             <Reveal delay={0.1}>
               <p className="lead">
-                Puedo hacerte una web y, si algo no prende, revisar el equipo o la red que la
-                sostiene. Estudio Ingeniería de Sistemas y trabajo en soporte TI. Según el día,
-                escribo una interfaz o reviso por qué un equipo no arranca.
+                Te armo la web y, si algo no prende, reviso el equipo o la red que la sostiene.
+                Según el día, escribo una interfaz o persigo por qué una máquina no arranca.
               </p>
             </Reveal>
 
@@ -144,18 +145,16 @@ export default async function Home() {
       <section className="section services">
         <div className="container">
           <div className="section-head">
-            <h2>Tres cosas que hago</h2>
-            <p>
-              Puedes pedirme una sola; si el problema está en otra, te lo digo.
-            </p>
+            <h2>Dónde te puedo ayudar</h2>
+            <p>Puedes pedirme una sola; si el problema está en otra, te lo digo.</p>
           </div>
 
           <div className="service-list">
             {services.map((service, index) => (
               <Reveal key={service.title} delay={index * 0.07} y={20}>
                 <article className="service-row">
-                  <span className="service-row__index mono">
-                    {String(index + 1).padStart(2, "0")}
+                  <span className="service-row__icon" aria-hidden="true">
+                    <service.Icon width={22} height={22} />
                   </span>
                   <div className="service-row__body">
                     <h3>{service.title}</h3>
@@ -254,7 +253,7 @@ export default async function Home() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="lead">
-              Puede ser una web nueva, una computadora que no arranca o una red que se cae cada
+              Puede ser una web nueva, una computadora que no arranca o esa red que se cae cada
               tarde. Escríbeme y vemos por dónde empezar.
             </p>
           </Reveal>

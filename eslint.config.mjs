@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored, minified worker for rendering certificate PDFs.
+    "public/pdf.worker.min.mjs",
   ]),
 ]);
 

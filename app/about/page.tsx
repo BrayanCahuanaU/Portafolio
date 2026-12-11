@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getProjects } from "../data/projects";
-import { getCertificates } from "../lib/certificates";
+import { certificateYear, getCertificates, groupCertificates } from "../lib/certificates";
 import { Expandable } from "../components/expandable";
+import { CertificatePreview } from "../components/certificate-preview";
 import { Reveal } from "../components/reveal";
 import { SkillBar } from "../components/skill-bar";
-import { ArrowUpRight } from "../components/icons";
+import { ArrowUpRight, CertificateIcon } from "../components/icons";
 
 const timeline = [
   {
@@ -85,6 +86,7 @@ const socials = [
 
 export default async function AboutPage() {
   const [projects, certificates] = await Promise.all([getProjects(), getCertificates()]);
+  const certificateGroups = groupCertificates(certificates);
 
   return (
     <main className="about-page">
@@ -177,16 +179,16 @@ export default async function AboutPage() {
             <h2>Quién soy</h2>
             <p>
               Antes de usar una herramienta quiero saber qué hace por dentro. Por eso termino
-              leyendo documentación, mirando el código o desarmando el equipo. Trabajo bien en
-              equipo, aunque también me gusta quedarme con un problema hasta entenderlo.
+              leyendo la documentación, mirando el código o desarmando el equipo. Cuando algo no me
+              cierra, me quedo con el problema hasta entenderlo.
             </p>
           </Reveal>
           <Reveal delay={0.08}>
             <h2>Qué hago</h2>
             <p>
-              Desarrollo web con PHP, JavaScript y React, y programas sueltos en Java y Python.
-              También hago soporte: instalación, mantenimiento y redes. Y documento lo que hago,
-              para que no quede solo en mi cabeza.
+              Hago páginas y sistemas con PHP, JavaScript y React, y programas sueltos en Java y
+              Python. En soporte me toca instalar, mantener y armar redes. Todo lo que hago queda
+              documentado.
             </p>
           </Reveal>
         </div>
@@ -197,8 +199,8 @@ export default async function AboutPage() {
           <div className="section-head">
             <h2>Lo que uso</h2>
             <p>
-              Los porcentajes salen de los lenguajes de mis repos en GitHub. No es una
-              autoevaluación, así que hay cosas con 1% que igual uso.
+              Los porcentajes salen de los lenguajes de mis repos en GitHub, no de una
+              autoevaluación. Hay cosas con 1% que uso igual.
             </p>
           </div>
 
@@ -218,51 +220,79 @@ export default async function AboutPage() {
       <section className="section certifications-section">
         <div className="container">
           <div className="section-head">
-            <h2>Cursos y certificados</h2>
+            <h2>Certificados</h2>
             <p>
-              Los que ya están escaneados. Si quieres ver los demás, quedan en el repositorio.
+              {certificates.length} en total, agrupados por tema. Haz clic para abrir el
+              original.
             </p>
           </div>
 
-          <div className="cert-gallery">
-            {certificates.map((certificate, index) => (
-              <Reveal key={certificate.id} delay={(index % 2) * 0.08}>
-                <a
-                  className="cert-shot"
-                  href={certificate.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="cert-shot__frame">
-                    <span className="cert-shot__mat">
-                      <Image
-                        src={certificate.src}
-                        alt={`Certificado: ${certificate.title}`}
-                        fill
-                        sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 560px"
-                        className="cert-shot__image"
-                      />
-                    </span>
+          <div className="cert-groups">
+            {certificateGroups.map((group) => (
+              <div className="cert-group" key={group.category}>
+                <div className="cert-group__head">
+                  <span className="cert-group__icon" aria-hidden="true">
+                    <CertificateIcon category={group.category} width={18} height={18} />
                   </span>
-                  <span className="cert-shot__caption">
-                    <span className="cert-shot__text">
-                      <span className="cert-shot__category mono">{certificate.category}</span>
-                      <span className="cert-shot__title">{certificate.title}</span>
-                    </span>
-                    <ArrowUpRight width={17} height={17} />
+                  <h3>{group.category}</h3>
+                  <span className="cert-group__count mono">
+                    {String(group.items.length).padStart(2, "0")}
                   </span>
-                </a>
-              </Reveal>
+                </div>
+
+                <div className="cert-grid">
+                  {group.items.map((certificate) => (
+                    <Reveal key={certificate.id} y={18}>
+                      <a
+                        className="cert-card"
+                        href={certificate.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span className="cert-card__frame">
+                          <span className="cert-card__surface">
+                            {certificate.kind === "image" ? (
+                              <Image
+                                src={certificate.src}
+                                alt={`Certificado: ${certificate.title}`}
+                                fill
+                                sizes="(max-width: 560px) 92vw, (max-width: 960px) 46vw, 30vw"
+                                className="cert-card__media"
+                              />
+                            ) : (
+                              <CertificatePreview
+                                src={certificate.src}
+                                label={`Certificado: ${certificate.title}`}
+                              />
+                            )}
+                          </span>
+                          {certificate.kind === "pdf" ? (
+                            <span className="cert-card__kind mono">PDF</span>
+                          ) : null}
+                        </span>
+                        <span className="cert-card__body">
+                          <span className="cert-card__title">{certificate.title}</span>
+                          <span className="cert-card__meta mono">
+                            {[certificate.issuer, certificateYear(certificate)]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </span>
+                        </span>
+                      </a>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
 
           <a
-            className="text-link cert-gallery__more"
+            className="text-link cert-more"
             href="https://github.com/BrayanCahuanaU/Certificates"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Ver repositorio de certificados
+            Ver el repositorio completo
             <ArrowUpRight width={15} height={15} />
           </a>
         </div>
