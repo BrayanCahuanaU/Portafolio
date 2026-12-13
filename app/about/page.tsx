@@ -10,11 +10,11 @@ import { ArrowUpRight, CertificateIcon } from "../components/icons";
 
 const timeline = [
   {
-    year: "2022",
+    year: "2022-2026",
     title: "Universidad Católica de Santa María",
-    subtitle: "Ingeniería de Sistemas",
+    subtitle: "Ingeniería de Sistemas · Egresado 2026-II",
     description:
-      "Empecé la carrera. Programación, matemática y lógica, con los primeros proyectos en C++ y Java. Ahí me di cuenta de que quería pasar más tiempo escribiendo código que resolviendo ejercicios a mano.",
+      "Egresé en 2026-II. Programación, matemática y lógica, con los primeros proyectos en C++ y Java. Ahí me di cuenta de que quería pasar más tiempo escribiendo código que resolviendo ejercicios a mano.",
     image: "/timeline/ucsm.jpg",
   },
   {
@@ -22,23 +22,23 @@ const timeline = [
     title: "Freelance TI",
     subtitle: "Soporte técnico",
     description:
-      "Clientes particulares y negocios pequeños. Instalaba sistemas operativos, armaba redes domésticas, recuperaba datos y hacía mantenimiento. Aprendí a diagnosticar rápido y a explicar lo que había pasado sin usar palabras que el cliente no entendiera.",
+      "Clientes particulares y negocios pequeños. Instalaba sistemas operativos y aplicaciones, hacía mantenimiento y reparaciones, y cambiaba componentes de hardware. Aprendí a diagnosticar rápido y a explicar lo que había pasado sin usar palabras que el cliente no entendiera.",
     image: "/timeline/freelance.png",
   },
   {
     year: "2025-2026",
     title: "Rematazo.pe",
-    subtitle: "Auxiliar administrador TI",
+    subtitle: "Auxiliar logístico de equipos de TI",
     description:
-      "Auxiliar de TI en una empresa de subastas online. Llevaba el inventario, configuraba y daba soporte a los equipos, y mantenía la red interna. También participé en la migración de equipos y en ordenar los procesos de soporte.",
+      "Recepción, clasificación y registro de laptops, PCs, switches y routers para su evaluación y venta. Revisaba el estado físico y funcional de cada equipo, instalaba sistemas y drivers, y mantenía el inventario al día.",
     image: "/timeline/rematazo.jpg",
   },
   {
     year: "2026",
     title: "Poder Judicial",
-    subtitle: "Voluntariado TI",
+    subtitle: "Voluntariado de soporte TI",
     description:
-      "Voluntariado en la Corte Superior de Justicia de Arequipa. Daba soporte a los usuarios internos: instalaba equipos, resolvía problemas de conexión y ayudaba con el inventario.",
+      "Soporte presencial y remoto a usuarios internos: hardware, software y conectividad. Mantenimiento preventivo y correctivo, instalación de aplicaciones institucionales y actualización de inventarios.",
     image: "/timeline/poderjudicial.png",
   },
 ];
@@ -59,6 +59,13 @@ const skills = [
   { name: "Oracle SQL", icon: "/tech/oracle.svg", percent: 1 },
   { name: "Windows", icon: "/tech/windows.svg", percent: 1 },
   { name: "Linux", icon: "/tech/linux.svg", percent: 1 },
+];
+
+const toolGroups = [
+  { label: "Web y backend", items: ["FastAPI", "JWT", "Git", "GitHub"] },
+  { label: "Gestión", items: ["TOGAF", "ITIL"] },
+  { label: "Datos y herramientas", items: ["Power BI", "Microsoft Office", "Agentes de IA"] },
+  { label: "Idiomas", items: ["Inglés básico"] },
 ];
 
 const socials = [
@@ -106,7 +113,7 @@ export default async function AboutPage() {
             <div className="profile-card__body">
               <h1>Brayan Cahuana</h1>
               <p className="profile-card__role">
-                Estudiante de Ingeniería de Sistemas · desarrollo web y soporte TI
+                Egresado de Ingeniería de Sistemas · desarrollo web y soporte TI
               </p>
 
               <div className="profile-card__actions">
@@ -146,10 +153,10 @@ export default async function AboutPage() {
 
             <Reveal delay={0.08}>
               <p className="lead">
-                Estoy en noveno ciclo de Ingeniería de Sistemas en la UCSM. En estos años hice de
-                todo: páginas web, instalación de redes, recuperación de datos y mantenimiento de
-                equipos que nadie más quería tocar. Lo que más me gusta es cuando un problema que
-                parecía grave termina siendo una tontería.
+                Egresé de Ingeniería de Sistemas en la UCSM (2026-II). En estos años hice de todo:
+                páginas web, instalación de redes, recuperación de datos y mantenimiento de equipos
+                que nadie más quería tocar. Lo que más me gusta es cuando un problema que parecía
+                grave termina siendo una tontería.
               </p>
             </Reveal>
 
@@ -157,7 +164,7 @@ export default async function AboutPage() {
               <dl className="about-facts">
                 <div className="about-facts__item">
                   <dt>Formación</dt>
-                  <dd>9no ciclo · Ingeniería de Sistemas, UCSM</dd>
+                  <dd>Egresado 2026-II · Ingeniería de Sistemas, UCSM</dd>
                 </div>
                 <div className="about-facts__item">
                   <dt>Repositorios</dt>
@@ -212,6 +219,21 @@ export default async function AboutPage() {
                 icon={skill.icon}
                 percent={skill.percent}
               />
+            ))}
+          </div>
+
+          <div className="toolset">
+            {toolGroups.map((group) => (
+              <div className="toolset__group" key={group.label}>
+                <h3 className="mono">{group.label}</h3>
+                <ul className="toolset__list">
+                  {group.items.map((item) => (
+                    <li className="tag" key={item}>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>

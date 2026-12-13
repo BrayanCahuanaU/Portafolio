@@ -31,7 +31,7 @@ export function HeroVisual() {
 
       <div className="hero__chip hero__chip--top">
         <span className="hero__chip-dot" />
-        9no ciclo · UCSM
+        Egresado 2026-II · UCSM
       </div>
       <div className="hero__chip hero__chip--bottom">
         <span className="hero__chip-label">stack</span>

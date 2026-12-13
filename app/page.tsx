@@ -53,7 +53,7 @@ export default async function Home() {
             </h1>
 
             <p className="hero__lead">
-              Estudio Ingeniería de Sistemas en la UCSM, noveno ciclo. Trabajo en soporte TI y
+              Egresé de Ingeniería de Sistemas en la UCSM (2026-II). Trabajo en soporte TI y
               programo desde 2022.
             </p>
 
@@ -73,7 +73,7 @@ export default async function Home() {
             <dl className="hero__meta">
               <div className="hero__meta-item">
                 <dt>Formación</dt>
-                <dd>9no ciclo · UCSM</dd>
+                <dd>Egresado 2026-II · UCSM</dd>
               </div>
               <div className="hero__meta-item">
                 <dt>Repositorios</dt>
@@ -122,7 +122,7 @@ export default async function Home() {
               <dl className="spec-list">
                 <div className="spec-row">
                   <dt>Formación</dt>
-                  <dd>Ingeniería de Sistemas · UCSM, 9no ciclo</dd>
+                  <dd>Egresado 2026-II · Ingeniería de Sistemas, UCSM</dd>
                 </div>
                 <div className="spec-row">
                   <dt>Repositorios</dt>

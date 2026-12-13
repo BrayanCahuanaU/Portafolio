@@ -20,7 +20,7 @@ Perfil poco comun que combina desarrollo de software con soporte TI e infraestru
 
 ## Operating Context
 
-- Estudiante de noveno ciclo de Ingenieria de Sistemas en la UCSM, Arequipa, Peru.
+- Egresado de Ingenieria de Sistemas (2026-II) de la UCSM, Arequipa, Peru.
 - Experiencia freelance en soporte TI, en Rematazo.pe como auxiliar administrador TI y voluntariado TI en el Poder Judicial.
 - Los proyectos se alimentan de la API publica de GitHub del usuario BrayanCahuanaU, con datos de enriquecimiento locales cuando la API falla.
 - El contenido esta en espanol y debe seguir siendolo.

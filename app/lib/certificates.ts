@@ -92,9 +92,21 @@ const known: Record<string, KnownCertificate> = {
     issuer: "Fundación Telefónica",
     date: "2024-04-06",
   },
-  "Jinis/JINI2023.pdf": { title: "JINI 2023", issuer: "UCSM", date: "2023-01-01" },
-  "Jinis/JINI2024.pdf": { title: "JINI 2024", issuer: "UCSM", date: "2024-01-01" },
-  "Jinis/JINI2025.pdf": { title: "JINI 2025", issuer: "UCSM", date: "2025-01-01" },
+  "Jinis/JINI2023.pdf": {
+    title: "Jornada Internacional de Ingeniería de Sistemas",
+    issuer: "UCSM",
+    date: "2023-10-01",
+  },
+  "Jinis/JINI2024.pdf": {
+    title: "Jornada Internacional de Ingeniería de Sistemas",
+    issuer: "UCSM",
+    date: "2024-10-01",
+  },
+  "Jinis/JINI2025.pdf": {
+    title: "Jornada Internacional de Ingeniería de Sistemas",
+    issuer: "UCSM",
+    date: "2025-11-01",
+  },
   "Otros/60-BRAYAN ALEXANDRO CAHUANA UTANI.pdf": {
     title: "Soporte Técnico Remoto de Computadoras",
     issuer: "Perú Digital",
@@ -136,7 +148,7 @@ const known: Record<string, KnownCertificate> = {
     date: "2025-04-07",
   },
   "TI/BRAYAN ALEXANDROCAHUANA UTANI-FITI 2023-certificate.pdf": {
-    title: "IT Essentials",
+    title: "IT Essentials: PC Hardware and Software",
     issuer: "Cisco Networking Academy",
     date: "2023-06-30",
   },
