@@ -21,7 +21,7 @@ Perfil poco comun que combina desarrollo de software con soporte TI e infraestru
 ## Operating Context
 
 - Egresado de Ingenieria de Sistemas (2026-II) de la UCSM, Arequipa, Peru.
-- Experiencia freelance en soporte TI, en Rematazo.pe como auxiliar administrador TI y voluntariado TI en el Poder Judicial.
+- Experiencia freelance en soporte TI (2023-2025), en Rematazo.pe como auxiliar logistico de equipos de TI (2025-2026) y voluntariado de soporte TI en el Poder Judicial (2026).
 - Los proyectos se alimentan de la API publica de GitHub del usuario BrayanCahuanaU, con datos de enriquecimiento locales cuando la API falla.
 - El contenido esta en espanol y debe seguir siendolo.
 - El sitio se visita tanto en escritorio como en telefono.
@@ -33,7 +33,7 @@ Perfil poco comun que combina desarrollo de software con soporte TI e infraestru
 - Los datos de proyectos, commits, certificaciones y timeline son reales y viven en `app/data` y `app/lib`.
 - No hay formulario de contacto ni backend propio: el contacto es por mailto y redes.
 - No hay screenshots reales de todos los proyectos; las tarjetas usan imagenes cinematograficas generadas en `public/generated`.
-- Los certificados se leen del repositorio `BrayanCahuanaU/Certificates` (imagenes y PDF), se agrupan por tema y la primera pagina de cada PDF se dibuja en el cliente con `pdfjs-dist` y un worker en `public/`.
+- Los certificados se leen del repositorio `BrayanCahuanaU/Certificates` (imagenes y PDF), se agrupan por tema y la primera pagina de cada PDF se dibuja en el cliente con `pdfjs-dist` y un worker en `public/`. Titulos, emisores y fechas se toman del documento original; cuando el CV y el PDF difieren, manda el PDF.
 - El listado de proyectos se agrupa por tipo: Web, Movil, Datos y automatizacion, Practicas de curso.
 - El sitio debe funcionar sin conexion a la API de GitHub, usando el fallback local.
 
